@@ -4,7 +4,7 @@ All product-card photographs are **illustrative of the product type**, not photo
 
 Licenses below allow commercial use with the credit given (Public Domain / CC0, CC BY, or CC BY-SA). CC BY-NC images were not used.
 
-Updated: Sunday, November 29, 2026, Pacific Time.
+Updated: Monday, November 30, 2026, Pacific Time. New Christmas illustrations are AI-made and are marked as such in the table below.
 
 ## Original illustrations (Jeremy’s Picks)
 
@@ -16,6 +16,15 @@ Updated: Sunday, November 29, 2026, Pacific Time.
 | `sketch-toolbox.jpg` | Toolbox / large set cards; mechanic creeper card (illustrative shop-gear drawing, not a photo of a creeper) | Original black-and-white ink sketch created for this draft, November 29, 2026. |
 | `sketch-gift-rope.jpg` | Under-$25 section header; cards without a suitable type photo (hoodie, slip-on shoes, Echo speakers) | Original black-and-white ink sketch created for this draft, November 29, 2026. |
 | `sketch-tumbler.jpg` | Insulated tumbler cards (Stanley, HydroJug) | Original black-and-white ink sketch created for this draft, November 29, 2026. |
+| `sketch-christmas-gift.jpg` | Christmas Picks section header | AI-made black-and-white ink-style illustration created for this Jeremy’s Picks Christmas draft, Monday, November 30, 2026, Pacific Time. Drawn to match the earlier original sketches. No brand logos. |
+| `sketch-shadow-box.jpg` | Navy Veteran Picks shadow-box card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A generic flag-and-medal display case, not a photo of the listed model, and with no service-branch emblems. |
+| `sketch-building-bricks.jpg` | For the Kids building-set card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. Generic interlocking bricks, not a photo of the listed set, and with no brand logos. |
+| `sketch-challenge-coin.jpg` | USS Momsen challenge-coin card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. Generic unbranded coins, not a photo of the listed coin, and with no official emblems or ship names. |
+| `sketch-ball-cap.jpg` | USS Momsen baseball-cap card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A plain unbranded cap, not a photo of the listed hat. |
+| `sketch-embroidered-patch.jpg` | USS Momsen patch card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A generic oval patch with a simple anchor, not a photo of the listed patch, and with no official crest, motto, or ship name. |
+| `sketch-destroyer.jpg` | USS Momsen model-kit cards | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A generic modern destroyer on a model stand, not a photo of the listed kits, and with no hull number or ship name. |
+
+
 
 ## Free-license photographs (Wikimedia Commons and Flickr)
 
