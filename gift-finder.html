@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Finder — Ghost Ship Files</title>
+<meta name="description" content="Not sure what to get? Ask Captain Eight. Pick who you’re shopping for and a budget, and we’ll show matching gifts from Jeremy’s Picks. As an Amazon Associate I earn from qualifying purchases.">
+<link rel="canonical" href="https://ghostshipfiles.com/gift-finder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ghost Ship Files">
+<meta property="og:title" content="Gift Finder — Ghost Ship Files">
+<meta property="og:description" content="Not sure what to get? Ask Captain Eight. Pick who you’re shopping for and a budget, and we’ll show matching gifts from Jeremy’s Picks. As an Amazon Associate I earn from qualifying purchases.">
+<meta property="og:url" content="https://ghostshipfiles.com/gift-finder.html">
+<meta property="og:image" content="https://ghostshipfiles.com/assets/og.jpg">
+<meta property="og:image:alt" content="Ghost Ship Files — true shipwreck mysteries">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gift Finder — Ghost Ship Files">
+<meta name="twitter:description" content="Not sure what to get? Ask Captain Eight. Pick who you’re shopping for and a budget, and we’ll show matching gifts from Jeremy’s Picks. As an Amazon Associate I earn from qualifying purchases.">
+<meta name="twitter:image" content="https://ghostshipfiles.com/assets/og.jpg">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image:alt" content="Ghost Ship Files — true shipwreck mysteries">
+<link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .gf-intro{display:grid;gap:1.25rem;align-items:center;margin:1.4rem 0 0}
+  @media(min-width:800px){.gf-intro{grid-template-columns:160px 1fr;gap:1.6rem}}
+  .gf-eight{position:relative;max-width:180px}
+  .gf-eight img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+  .gf-eight .ai-label{position:absolute;left:.4rem;bottom:.4rem}
+  .gf-panel{margin:0 0 2.4rem;padding:1.3rem;border-radius:0 10px 10px 10px;background:rgba(12,26,42,.8);border-top:4px solid var(--manila)}
+  .gf-filters{display:grid;gap:1.2rem}
+  @media(min-width:800px){.gf-filters{grid-template-columns:1fr 1fr}}
+  .gf-filters fieldset{margin:0;padding:0;border:0;min-width:0}
+  .gf-filters legend{font-family:var(--type);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--teal);margin:0 0 .65rem;padding:0}
+  .gf-choices{display:flex;flex-wrap:wrap;gap:.5rem}
+  .gf-choices label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .85rem;border-radius:6px;border:1px solid var(--line);background:#0f2236;color:var(--ink);font-family:var(--body);font-size:.95rem;font-weight:600;cursor:pointer;text-align:center}
+  .gf-choices input{position:absolute;opacity:0;pointer-events:none}
+  .gf-choices label:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+  .gf-choices label:has(input:checked){background:var(--yellow);color:#0a0a0a;border-color:var(--yellow)}
+  .gf-toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:0 0 1rem}
+  .gf-status{margin:0;color:#dfe5ec;font-size:1.05rem;max-width:62ch}
+  .gf-status strong{color:var(--yellow)}
+  .gf-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+  .gf-grid{display:grid;gap:1rem}
+  @media(min-width:640px){.gf-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.gf-grid{grid-template-columns:repeat(3,1fr)}}
+  .gf-card{display:flex;flex-direction:column;background:rgba(12,26,42,.92);border:1px solid var(--line);border-radius:0 10px 10px 10px;border-top:4px solid var(--manila);overflow:hidden;min-width:0}
+  .gf-thumb{background:#081420;aspect-ratio:4/3;overflow:hidden}
+  .gf-thumb img{width:100%;height:100%;object-fit:cover}
+  .gf-body{display:flex;flex-direction:column;gap:.55rem;padding:1rem 1rem 1.1rem;flex:1}
+  .gf-body h3{font-family:var(--body);font-size:1.02rem;font-weight:700;letter-spacing:0;line-height:1.35;color:var(--ink);margin:0}
+  .gf-band{margin:0;font-family:var(--type);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--yellow)}
+  .gf-note{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+  .gf-body .btn{align-self:stretch;margin-top:.35rem}
+  .gf-body .paid{font-family:var(--body);font-size:.75rem;letter-spacing:0;font-weight:600;margin-left:.35rem;opacity:.85}
+  .gf-empty{padding:1.2rem 0 2rem;color:var(--muted)}
+  button.btn{background:none;color:inherit;font:inherit;cursor:pointer}
+  button.btn-g{background:rgba(2,6,12,.55);color:var(--yellow)}
+  button.btn-g:hover{background:rgba(255,212,0,.12);color:var(--yellow-hi)}
+  @media (max-width: 899px) {
+    .page-hero { padding-top: 2.2rem; padding-bottom: 5.75rem; }
+    .gf-eight { max-width: 128px; }
+    .gf-intro { margin-top: .85rem; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ghostshipfiles.com/#website",
+      "name": "Ghost Ship Files",
+      "url": "https://ghostshipfiles.com/",
+      "description": "True shipwreck mysteries. New File every week. Hosted by Navy Veteran Jeremy White and Captain Eight.",
+      "publisher": {
+        "@id": "https://ghostshipfiles.com/#org"
+      },
+      "potentialAction": {
+        "@type": "SubscribeAction",
+        "target": "https://ghostshipfiles.substack.com"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ghostshipfiles.com/#org",
+      "name": "Ghost Ship Files",
+      "url": "https://ghostshipfiles.com/",
+      "logo": "https://ghostshipfiles.com/assets/logo-400.webp",
+      "sameAs": [
+        "https://www.youtube.com/@GhostShipFilesTV",
+        "https://www.tiktok.com/@ghostshipfilestv",
+        "https://www.instagram.com/ghostshipfilestv/",
+        "https://www.pinterest.com/ghostshipfilestv/",
+        "https://x.com/ghostshipfiles"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Gift Finder",
+      "url": "https://ghostshipfiles.com/gift-finder.html",
+      "description": "A filter for gifts already on Jeremy’s Picks, by who you’re shopping for and a budget.",
+      "isPartOf": {"@id": "https://ghostshipfiles.com/#website"}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <div class="brand-cluster">
+    <a class="brand" href="index.html"><img src="assets/logo.webp" srcset="assets/logo.webp 256w, assets/logo-400.webp 400w" sizes="44px" width="44" height="44" alt="Ghost Ship Files logo"><span><b>GHOST SHIP FILES</b><small>True shipwreck mysteries. New File every week.</small></span></a>
+    <a class="jdw-plaque entrance-plaque" href="about.html" aria-label="JDW anchor badge — About Ghost Ship Files"><picture><source srcset="assets/jdw-badge-128.webp" type="image/webp"><img src="assets/jdw-badge-128.png" width="36" height="36" alt=""></picture></a>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-y btn-sm" href="https://www.youtube.com/@GhostShipFilesTV?sub_confirmation=1" rel="noopener" target="_blank">Subscribe</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button>
+    </div>
+    <nav id="site-nav" class="nav-links" aria-label="Primary"><a href="index.html">Home</a><a href="files.html">Case Files</a><a href="famous-ghost-ships.html">Ghost Ships</a><a href="gear.html">Gear</a><a href="jeremys-picks.html">Picks</a><a href="gift-finder.html" aria-current="page">Gift Finder</a><a href="book.html">Book</a><a href="https://ghost-ship-files-shop.fourthwall.com/" rel="noopener" target="_blank">Merch</a><a href="about.html">About</a><a class="cta-nav" href="https://www.youtube.com/@GhostShipFilesTV?sub_confirmation=1" rel="noopener" target="_blank">Subscribe</a></nav>
+  </div>
+  <div class="marquee-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+<main id="main">
+
+  <div class="page-hero"><div class="fog" aria-hidden="true"><span class="fog-a"></span><span class="fog-b"></span><span class="fog-c"></span></div><div class="wrap">
+    <p class="kicker">Jeremy’s Picks</p>
+    <h1>Gift Finder</h1>
+    <div class="gf-intro">
+      <div class="gf-eight">
+        <picture>
+          <source srcset="assets/eight.webp" type="image/webp">
+          <img src="assets/eight.png" width="360" height="468" alt="Captain Eight, an animated octopus in a captain's coat and hat">
+        </picture>
+        <span class="ai-label">AI-STYLE RECREATION</span>
+      </div>
+      <div>
+        <p class="lede page-lead">Not sure what to get? Ask Captain Eight. Tell him who you’re shopping for and a budget, and he’ll pull matching gifts from <a href="jeremys-picks.html">Jeremy’s Picks</a> — the same tools, books, and mugs already on that list. No new products, and no guesswork on the links.</p>
+        <div class="disclosure">As an Amazon Associate I earn from qualifying purchases. Links to Amazon on this page are paid links.</div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <form class="gf-panel" id="gift-form" action="#" method="get">
+      <div class="gf-filters">
+        <fieldset>
+          <legend>Who are you shopping for?</legend>
+          <div class="gf-choices" role="radiogroup" aria-label="Who are you shopping for?">
+            <label><input type="radio" name="who" value="mechanic"> Mechanic or tool lover</label>
+            <label><input type="radio" name="who" value="navy"> Navy Veteran or sailor</label>
+            <label><input type="radio" name="who" value="history"> History or shipwreck buff</label>
+            <label><input type="radio" name="who" value="coffee"> Coffee or mug person</label>
+            <label><input type="radio" name="who" value="anyone"> Anyone</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What’s the budget?</legend>
+          <div class="gf-choices" role="radiogroup" aria-label="What’s the budget?">
+            <label><input type="radio" name="budget" value="25"> Under $25</label>
+            <label><input type="radio" name="budget" value="50"> Under $50</label>
+            <label><input type="radio" name="budget" value="100"> Under $100</label>
+            <label><input type="radio" name="budget" value="any"> Any</label>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+
+    <div class="gf-toolbar">
+      <p class="gf-status" id="gift-status" aria-live="polite">Pick who you’re shopping for and a budget, and Captain Eight will show the matches.</p>
+      <div class="gf-actions">
+        <button type="button" class="btn btn-g btn-sm" id="share-btn">Copy page link</button>
+        <a class="btn btn-g btn-sm" href="jeremys-picks.html">See Jeremy’s Picks</a>
+      </div>
+    </div>
+    <div class="gf-grid" id="gift-results"></div>
+    <p class="fine">Every item on this page already appears on <a href="jeremys-picks.html">Jeremy’s Picks</a>. The price band is approximate, from the price checked on that page. Prices, ranks, and stock can change. Recheck the live product page before you buy. Product photos are illustrative of the type, not the exact model.</p>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <svg class="wave wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 0 480 60 720 30 S 1200 0 1440 30 V60 H0Z"/></svg>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <picture class="jdw-stamp ticket-stub"><source srcset="assets/jdw-badge-128.webp" type="image/webp"><img src="assets/jdw-badge-128.png" width="64" height="64" alt="JDW anchor badge" loading="lazy" decoding="async"></picture>
+      <div>
+        <strong>Ghost Ship Files</strong>
+        <div>Hosted by a Navy Veteran and Captain Eight.</div>
+        <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+        <p class="fine">Visuals on many Files include AI-style recreation, marked in the videos and on this site as “AI-STYLE RECREATION.” Thumbnails, the hero image, and Captain Eight are labeled the same way.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <h2>Explore</h2>
+      <a href="index.html">Home</a><a href="files.html">Case Files</a><a href="files.html#file-01">Start from File #1</a><a href="famous-ghost-ships.html">Famous Ghost Ships</a><a href="gear.html">Gear</a><a href="jeremys-picks.html">Picks</a><a href="gift-finder.html" aria-current="page">Gift Finder</a><a href="book.html">Book</a><a href="https://ghost-ship-files-shop.fourthwall.com/" rel="noopener" target="_blank">Merch</a><a href="about.html">About</a><a href="disclosure.html">Disclosure &amp; Privacy</a>
+    </div>
+    <div class="foot-links">
+      <h2>Follow</h2>
+      <a href="https://www.youtube.com/@GhostShipFilesTV" rel="noopener" target="_blank">YouTube</a><a href="https://ghostshipfiles.substack.com" rel="noopener" target="_blank">Substack</a><a href="https://www.tiktok.com/@ghostshipfilestv" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/ghostshipfilestv/" rel="noopener" target="_blank">Instagram</a><a href="https://www.pinterest.com/ghostshipfilestv/" rel="noopener" target="_blank">Pinterest</a><a href="https://x.com/ghostshipfiles" rel="noopener" target="_blank">X</a>
+    </div>
+  </div>
+  <div class="wrap legal"><p class="fine">Ghost Ship Files is a true-history show. Recreations are labeled. This site does not promise rankings or traffic.</p></div>
+</footer>
+<div class="mobile-cta" role="region" aria-label="Quick actions">
+  <a class="btn btn-y" href="https://www.youtube.com/@GhostShipFilesTV?sub_confirmation=1" rel="noopener" target="_blank">Subscribe</a>
+  <a class="btn btn-g" href="jeremys-picks.html">Jeremy’s Picks</a>
+</div>
+<script type="application/json" id="gift-catalog">
+[
+  {
+    "title": "LEXIVON 1/2-inch click torque wrench (LX-183)",
+    "href": "https://www.amazon.com/dp/B07MP1Q3W8?tag=ghostshipfile-20",
+    "img": "img/torque-wrench.jpg",
+    "alt": "Illustrative photo of a beam-style torque wrench, not the exact LEXIVON click wrench listed.",
+    "note": "If you care about not stretching bolts, you want a wrench that clicks at a set value, not a guess.",
+    "band": "$25–$50",
+    "max": 38.22,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Apple AirTag (2nd Generation), single",
+    "href": "https://www.amazon.com/dp/B0GJTFXNRX?tag=ghostshipfile-20",
+    "img": "img/keys.jpg",
+    "alt": "Illustrative photo of a hand holding keys, suggesting a small item-tracker gift, not a photo of an AirTag.",
+    "note": "A small gift that actually gets used. Also on the Slickdeals frontpage at $18 when checked.",
+    "band": "Under $25",
+    "max": 18.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "STANLEY Quencher H2.0, 40 oz, Ash",
+    "href": "https://www.amazon.com/dp/B0CJZW65R3?tag=ghostshipfile-20",
+    "img": "img/sketch-tumbler.jpg",
+    "alt": "Original ink sketch of an insulated tumbler, not a photo of the exact STANLEY listed.",
+    "note": "Catalog showed 50% off the $45 list price.",
+    "band": "Under $25",
+    "max": 22.5,
+    "who": [
+      "anyone",
+      "coffee"
+    ]
+  },
+  {
+    "title": "Amazon Fire TV Stick 4K Plus",
+    "href": "https://www.amazon.com/dp/B0F7Z4QZTT?tag=ghostshipfile-20",
+    "img": "img/streaming-stick.jpg",
+    "alt": "Illustrative photo of an HDMI streaming dongle, not the exact Fire TV Stick listed.",
+    "note": "Popular Science and The Verge also had it near $30, down from about $70.",
+    "band": "$25–$50",
+    "max": 29.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "DEWALT 23-piece 1/2-inch impact socket set (DWMT74739)",
+    "href": "https://www.amazon.com/dp/B01IFSX9M4?tag=ghostshipfile-20",
+    "img": "img/socket-ratchet.jpg",
+    "alt": "Illustrative photo of a ratchet and sockets, not the exact DEWALT 23-piece set listed.",
+    "note": "SAE and metric, with a ratchet and case. Use the official DEWALT listing.",
+    "band": "$50–$100",
+    "max": 52.96,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Amazon Echo Dot (5th gen), Charcoal",
+    "href": "https://www.amazon.com/dp/B09B8V1LZ3?tag=ghostshipfile-20",
+    "img": "img/sketch-gift-rope.jpg",
+    "alt": "Original ink sketch of a gift box, used because no suitable smart-speaker photo was available.",
+    "note": "A compact Echo that was high on Electronics Best Sellers when I checked.",
+    "band": "$25–$50",
+    "max": 39.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Legendary Whitetails men’s flannel shirt, Army, Large",
+    "href": "https://www.amazon.com/dp/B01KTUMBOI?tag=ghostshipfile-20",
+    "img": "img/flannel-shirt.jpg",
+    "alt": "Illustrative photo of a plaid flannel shirt, not the exact Legendary Whitetails shirt listed.",
+    "note": "A frequently bought flannel. This link is Army, Large. Pick your size and color on Amazon.",
+    "band": "$25–$50",
+    "max": 28.58,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "HEYDUDE Men’s Wally slip-on, Craft Mesh Navy",
+    "href": "https://www.amazon.com/dp/B0GC7VY53L?tag=ghostshipfile-20",
+    "img": "img/sketch-gift-rope.jpg",
+    "alt": "Original ink sketch of a gift box, used because no suitable free-license slip-on shoe photo was available. Not a photo of these shoes.",
+    "note": "This link is Craft Mesh Navy. Pick your size and color on Amazon.",
+    "band": "$25–$50",
+    "max": 36.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "JBL Go 4 portable speaker, Black",
+    "href": "https://www.amazon.com/dp/B0CTNWBT1Z?tag=ghostshipfile-20",
+    "img": "img/portable-speaker.jpg",
+    "alt": "Illustrative photo of portable Bluetooth speakers, not the exact JBL Go 4 listed.",
+    "note": "A small Bluetooth speaker with a strong Best Sellers rank.",
+    "band": "$25–$50",
+    "max": 31.95,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "DEWALT 20V MAX 1/4-inch impact driver kit (DCF787D1)",
+    "href": "https://www.amazon.com/dp/B0BV17VLYG?tag=ghostshipfile-20",
+    "img": "img/sketch-mechanic-tools.jpg",
+    "alt": "Original ink sketch of a wrench and socket set, used as an illustrative stand-in for an impact driver kit. Not a photo of the DEWALT model listed.",
+    "note": "What you reach for when a regular drill starts to chatter. Recheck the star rating on the live page. A free-license photo of this type was too clearly a different brand, so this card uses an original sketch.",
+    "band": "$50–$100",
+    "max": 98.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Owala FreeSip, 24 oz, Shy Marshmallow",
+    "href": "https://www.amazon.com/dp/B085DV8T75?tag=ghostshipfile-20",
+    "img": "img/water-bottle.jpg",
+    "alt": "Illustrative photo of a stainless steel water bottle, not the exact Owala FreeSip listed.",
+    "note": "Popular Science had this colorway at $22.79.",
+    "band": "Under $25",
+    "max": 22.79,
+    "who": [
+      "anyone",
+      "coffee"
+    ]
+  },
+  {
+    "title": "HydroJug Traveler, 40 oz, Berry Pop",
+    "href": "https://www.amazon.com/dp/B0H4X1SBC7?tag=ghostshipfile-20",
+    "img": "img/sketch-tumbler.jpg",
+    "alt": "Original ink sketch of an insulated tumbler, not a photo of the exact HydroJug Traveler listed.",
+    "note": "Amazon named HydroJug among this season’s Big Deals brands.",
+    "band": "$25–$50",
+    "max": 26.99,
+    "who": [
+      "anyone",
+      "coffee"
+    ]
+  },
+  {
+    "title": "KitchenAid ribbed silicone oven mitts, 2-pack, Milkshake Tan",
+    "href": "https://www.amazon.com/dp/B08J8GZXKZ?tag=ghostshipfile-20",
+    "img": "img/oven-mitts.jpg",
+    "alt": "Illustrative photo of oven mitts in a kitchen, not the exact KitchenAid mitts listed.",
+    "note": "A small kitchen upgrade.",
+    "band": "Under $25",
+    "max": 11.49,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Beats Solo 4 on-ear headphones, Matte Black",
+    "href": "https://www.amazon.com/dp/B0CZPLV566?tag=ghostshipfile-20",
+    "img": "img/headphones.jpg",
+    "alt": "Illustrative photo of on-ear headphones, not the exact Beats Solo 4 listed.",
+    "note": "A mid-range headphone that was high on Electronics Best Sellers.",
+    "band": "$50–$100",
+    "max": 99.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple AirPods Pro 3",
+    "href": "https://www.amazon.com/dp/B0FQFB8FMG?tag=ghostshipfile-20",
+    "img": "img/wireless-earbuds.jpg",
+    "alt": "Illustrative photo of wireless earbuds, not the exact AirPods Pro 3 listed.",
+    "note": "Well-reviewed wireless earbuds that were high on Electronics Best Sellers. Amazon did not show a stable featured price when last checked. Check today’s price on the product page before you buy.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "LEGO City Airport Fire Truck (60499), 691 pieces, ages 7+",
+    "href": "https://www.amazon.com/dp/B0FMS7JZ83?tag=ghostshipfile-20",
+    "img": "img/sketch-building-bricks.jpg",
+    "alt": "Original black-and-white ink illustration of generic interlocking building bricks stacked into a small truck. This is a drawing, not a photo of the listed LEGO set, and it shows no brand logos.",
+    "note": "A 691-piece fire-truck set, in stock from Amazon when checked, with a rooftop extinguisher, opening equipment bays, and four firefighter minifigures. Small parts: not for children under 3.",
+    "band": "$50–$100",
+    "max": 55.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "The Heroes of Olympus paperback boxed set, 10th anniversary edition, by Rick Riordan",
+    "href": "https://www.amazon.com/dp/1368053092?tag=ghostshipfile-20",
+    "img": "img/books-stack.jpg",
+    "alt": "Illustrative photo of a stack of hardcover books, not a photo of this Heroes of Olympus boxed set.",
+    "note": "All five books in the series, in stock from Amazon when checked, at a sharp price against a $49.95 list. A solid gift for readers about 8 and up who already like Percy Jackson.",
+    "band": "Under $25",
+    "max": 15.01,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "FUJIFILM Instax Mini film, twin pack (20 photos)",
+    "href": "https://www.amazon.com/dp/B00EB4ADQW?tag=ghostshipfile-20",
+    "img": "img/instant-film.jpg",
+    "alt": "Illustrative photo of instant camera film, not the exact Instax Mini pack listed.",
+    "note": "A stocking-stuffer if someone already has the camera.",
+    "band": "Under $25",
+    "max": 14.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Nintendo Switch 2 + Mario Kart World bundle",
+    "href": "https://www.amazon.com/dp/B0FC5FJZ9Z?tag=ghostshipfile-20",
+    "img": "img/handheld-console.jpg",
+    "alt": "Illustrative photo of a handheld game console, not the exact Switch 2 bundle listed.",
+    "note": "Official Nintendo bundle listing. Amazon did not show a stable new-unit featured price when last checked. Check today’s new-item price and stock on the product page before you buy. Do not use a used listing in place of this official link.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "LEXIVON impact socket adapters, 3-piece (LX-101)",
+    "href": "https://www.amazon.com/dp/B07MH3MGGF?tag=ghostshipfile-20",
+    "img": "img/socket-adapters.jpg",
+    "alt": "Illustrative photo of a socket set, not the exact LEXIVON adapter set listed.",
+    "note": "A small add-on that lets a drill or driver turn a 1/4, 3/8, or 1/2-inch socket.",
+    "band": "Under $25",
+    "max": 6.77,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Inspire black nitrile disposable gloves, Large, 100-count",
+    "href": "https://www.amazon.com/dp/B0CKWK2KJD?tag=ghostshipfile-20",
+    "img": "img/nitrile-gloves.jpg",
+    "alt": "Illustrative photo of a disposable nitrile glove, not the exact Inspire pack listed.",
+    "note": "Throwaway shop gloves, not a leather work glove. This link is the Large, 100-count box. Pick your size and color on Amazon.",
+    "band": "Under $25",
+    "max": 9.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Amazon Basics AA batteries, 20-pack",
+    "href": "https://www.amazon.com/dp/B00NTCH52W?tag=ghostshipfile-20",
+    "img": "img/batteries-aa.jpg",
+    "alt": "Illustrative photo of AA alkaline batteries, not the exact Amazon Basics pack listed.",
+    "note": "A useful under-$25 staple.",
+    "band": "Under $25",
+    "max": 9.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Dawn Powerwash, starter plus 3 refills",
+    "href": "https://www.amazon.com/dp/B07YD3KQ5S?tag=ghostshipfile-20",
+    "img": "img/dish-soap.jpg",
+    "alt": "Illustrative photo of a dish-soap bottle, not the exact Dawn Powerwash set listed.",
+    "note": "Fresh scent, 1 starter kit plus 3 refills (4 × 16 fl oz). A kitchen workhorse with a huge review count.",
+    "band": "Under $25",
+    "max": 11.22,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Lolona two-sided custom mug, 11 oz",
+    "href": "https://www.amazon.com/dp/B094Z42SGL?tag=ghostshipfile-20",
+    "img": "img/sketch-christmas-gift.jpg",
+    "alt": "Original ink sketch of a gift box tied with sailor’s rope, used as an illustrative stand-in for a custom coffee mug. Not a photo of the Lolona mug listed.",
+    "note": "Gifts for him or her. Upload a photo or a saying; it prints on both sides. This link is the All White mug. Pick your color on Amazon.",
+    "band": "Under $25",
+    "max": 10.88,
+    "who": [
+      "anyone",
+      "navy",
+      "coffee"
+    ]
+  },
+  {
+    "title": "Just Customized full-wrap mug, 11 oz, White/Black",
+    "href": "https://www.amazon.com/dp/B07PDTJPZT?tag=ghostshipfile-20",
+    "img": "img/sketch-gift-rope.jpg",
+    "alt": "Original ink sketch of a gift box tied with rope, used as an illustrative stand-in for a full-wrap custom mug. Not a photo of the Just Customized mug listed.",
+    "note": "A saying plus a submarine photo fits this one: it prints on both sides. This link is White/Black. Other colors, including Dark Blue, are on the product page.",
+    "band": "Under $25",
+    "max": 12.99,
+    "who": [
+      "anyone",
+      "navy",
+      "coffee"
+    ]
+  },
+  {
+    "title": "Gamanor engraved tumbler, 20 oz",
+    "href": "https://www.amazon.com/dp/B0BLHBKFTR?tag=ghostshipfile-20",
+    "img": "img/sketch-tumbler.jpg",
+    "alt": "Original ink sketch of an insulated tumbler, not a photo of the exact Gamanor tumbler listed.",
+    "note": "Gifts for him. “Master Chief, Off Duty” fits an engraved name or saying. In stock, and usually ships within 2 to 3 days, so check the delivery date at checkout if this is a Christmas gift.",
+    "band": "Under $25",
+    "max": 9.99,
+    "who": [
+      "anyone",
+      "navy",
+      "coffee"
+    ]
+  },
+  {
+    "title": "ImvivPrint custom mug, dark blue, 11 or 15 oz",
+    "href": "https://www.amazon.com/dp/B0H9R4H3Z9?tag=ghostshipfile-20",
+    "img": "img/sketch-christmas-gift.jpg",
+    "alt": "Original ink sketch of a gift box tied with sailor’s rope, used as an illustrative stand-in for a custom coffee mug. Not a photo of the ImvivPrint mug listed.",
+    "note": "A stocking stuffer under $15. Upload your own design, and Dark Blue is one of the mug colors in the customizer. The linked listing opens on a Christmas/Family design example of the same mug.",
+    "band": "Under $25",
+    "max": 6.99,
+    "who": [
+      "anyone",
+      "navy",
+      "coffee"
+    ]
+  },
+  {
+    "title": "All American Gifts military medal and 3x5 flag shadow box, Navy emblem / blue velvet",
+    "href": "https://www.amazon.com/dp/B00EAYLEU2?tag=ghostshipfile-20",
+    "img": "img/sketch-shadow-box.jpg",
+    "alt": "Original black-and-white ink illustration of a wooden flag-and-medal shadow box. This is a drawing, not a photo of the listed case, and it is not the exact model.",
+    "note": "A solid-oak shadow box made in the USA, with a Navy emblem and blue velvet backing, sized for a 3x5 ceremonial flag and up to eight full-size medals. The flag is not included, and this case does not fit a burial or funeral flag. When checked, it was sold by All American Gifts, not Amazon, and the page showed $31.50 shipping.",
+    "band": "$100 and up",
+    "max": 139.0,
+    "who": [
+      "anyone",
+      "navy"
+    ]
+  },
+  {
+    "title": "Blind Man’s Bluff, by Sherry Sontag and Christopher Drew (paperback)",
+    "href": "https://www.amazon.com/dp/1610393589?tag=ghostshipfile-20",
+    "img": "img/submarine.jpg",
+    "alt": "Illustrative photo of a submarine underwater, used for a book about Cold War submarine missions, not a photo of this book cover.",
+    "note": "The PublicAffairs paperback of the classic account of American submarine espionage in the Cold War. It fits the same silent-service story as File #14. In stock from Amazon when checked.",
+    "band": "Under $25",
+    "max": 14.99,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "In Harm’s Way, by Doug Stanton (updated paperback)",
+    "href": "https://www.amazon.com/dp/1250853494?tag=ghostshipfile-20",
+    "img": "img/books-stack.jpg",
+    "alt": "Illustrative photo of a stack of hardcover books, not a photo of this In Harm’s Way paperback cover.",
+    "note": "The updated trade paperback of the USS Indianapolis survival history, a natural pair with Ghost Ship Files File #9. In stock from Amazon when checked.",
+    "band": "Under $25",
+    "max": 10.5,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "The Taking of K-129, by Josh Dean (paperback)",
+    "href": "https://www.amazon.com/dp/1101984457?tag=ghostshipfile-20",
+    "img": "img/submarine.jpg",
+    "alt": "Illustrative photo of a submarine underwater, used for a book about the K-129, not a photo of this book cover.",
+    "note": "The more narrative of the two books named in File #14, the one that reads like a thriller.",
+    "band": "Under $25",
+    "max": 18.0,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "Project Azorian, by Norman Polmar and Michael White (paperback)",
+    "href": "https://www.amazon.com/dp/1591146682?tag=ghostshipfile-20",
+    "img": "img/books-stack.jpg",
+    "alt": "Illustrative photo of a stack of hardcover books, not a photo of this Project Azorian paperback cover.",
+    "note": "The standard history named in Short 5 and File #14.",
+    "band": "$25–$50",
+    "max": 39.99,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "USS Momsen DDG-92 crest challenge coin, by Military Productions",
+    "href": "https://www.amazon.com/dp/B0F31P85KW?tag=ghostshipfile-20",
+    "img": "img/sketch-challenge-coin.jpg",
+    "alt": "Original black-and-white ink illustration of two plain challenge coins. This is a drawing, not a photo of the listed USS Momsen coin, and it shows no emblems or ship names.",
+    "note": "A 1.5-inch double-sided coin with the ship’s crest on one side. The product page calls it an official licensed product of the U.S. Navy. When checked it was sold by Military Productions, with 10 left and $6.49 shipping, for delivery by Friday, December 11.",
+    "band": "Under $25",
+    "max": 18.95,
+    "who": [
+      "anyone",
+      "navy"
+    ]
+  },
+  {
+    "title": "USS Momsen DDG-92 pro-style embroidered baseball cap, by Spiffy Custom Gifts",
+    "href": "https://www.amazon.com/dp/B0CTRXMBKZ?tag=ghostshipfile-20",
+    "img": "img/sketch-ball-cap.jpg",
+    "alt": "Original black-and-white ink illustration of a plain baseball cap. This is a drawing, not a photo of the listed USS Momsen cap, and the front is blank.",
+    "note": "An embroidered cotton-twill cap, one size, with a hook-and-loop strap. Camo was the color showing when checked, at $19.95 with $4.95 shipping and a Wednesday, December 9 delivery estimate. Black and Navy were also listed. Recheck the color and size on the product page before you buy.",
+    "band": "Under $25",
+    "max": 19.95,
+    "who": [
+      "anyone",
+      "navy"
+    ]
+  },
+  {
+    "title": "DDG-92 USS Momsen collectible novelty patch, by Popular Patch",
+    "href": "https://www.amazon.com/dp/B07CN1HCGS?tag=ghostshipfile-20",
+    "img": "img/sketch-embroidered-patch.jpg",
+    "alt": "Original black-and-white ink illustration of a generic oval embroidered patch with a simple anchor. This is a drawing, not a photo of the listed USS Momsen patch, and it is not the ship’s official crest.",
+    "note": "A 5-by-4-inch oval sew-on commemorative patch. The listing says it is for novelty and souvenir use only, not official military use, and is not affiliated with or endorsed by the Navy. When checked it was sold by Popular Patch, in stock, with $7.95 shipping and a Monday, December 7 delivery estimate.",
+    "band": "Under $25",
+    "max": 14.95,
+    "who": [
+      "anyone",
+      "navy"
+    ]
+  },
+  {
+    "title": "Hobby Boss USS Momsen DDG-92 model kit, 1/700 scale",
+    "href": "https://www.amazon.com/dp/B00BSV6N0Q?tag=ghostshipfile-20",
+    "img": "img/sketch-destroyer.jpg",
+    "alt": "Original black-and-white ink illustration of a generic modern destroyer on a model stand. This is a drawing, not a photo of the listed Hobby Boss kit, and it has no hull number or ship name.",
+    "note": "A smaller 1/700 kit, about 8.7 inches long when built, with a choice of full or waterline hull. When checked it was sold by Hour Loop, with five left, and a Tuesday, December 8 delivery estimate if shipped by Amazon. The review score is mixed, so read the recent reviews. Small parts: not for children under 3.",
+    "band": "$25–$50",
+    "max": 31.99,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "Trumpeter USS Momsen DDG-92 model kit, 1/350 scale",
+    "href": "https://www.amazon.com/dp/B002QE5GNE?tag=ghostshipfile-20",
+    "img": "img/sketch-destroyer.jpg",
+    "alt": "Original black-and-white ink illustration of a generic modern destroyer on a model stand. This is a drawing, not a photo of the listed Trumpeter kit, and it has no hull number or ship name.",
+    "note": "A larger 1/350 plastic kit with photo-etched parts. Glue and paint are listed as not included. When checked it was sold by Hi-Models, usually ships in two to three days, with a free-delivery estimate of Monday, December 21 — tight for Christmas, so check the date at checkout. Small parts: ages 14 and up.",
+    "band": "$25–$50",
+    "max": 46.82,
+    "who": [
+      "anyone",
+      "navy",
+      "history"
+    ]
+  },
+  {
+    "title": "CRAFTSMAN 1/4-inch mechanics set, 20-piece (CMMT12108)",
+    "href": "https://www.amazon.com/dp/B0CPZH9MBJ?tag=ghostshipfile-20",
+    "img": "img/socket-ratchet.jpg",
+    "alt": "Illustrative photo of a ratchet and sockets, not the exact CRAFTSMAN 20-piece set listed.",
+    "note": "A tight-space starter set, under $50.",
+    "band": "Under $25",
+    "max": 19.98,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Mechanix Wear Original Covert gloves, Large, Black",
+    "href": "https://www.amazon.com/dp/B0001VNZZU?tag=ghostshipfile-20",
+    "img": "img/work-gloves.jpg",
+    "alt": "Illustrative photo of worn leather work gloves, not the exact Mechanix Covert gloves listed.",
+    "note": "Do not swap in the ColdWork winter listing. Pick your size and color on Amazon.",
+    "band": "Under $25",
+    "max": 18.4,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "EACELIY magnetic socket organizers, 6-piece",
+    "href": "https://www.amazon.com/dp/B0CC1GWMCN?tag=ghostshipfile-20",
+    "img": "img/socket-adapters.jpg",
+    "alt": "Illustrative photo of organized sockets, not the exact EACELIY magnetic organizers listed.",
+    "note": "They hold sockets in a box or on a cart; sockets are not included.",
+    "band": "$25–$50",
+    "max": 29.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Pro-Lift 36-inch mechanic creeper (C-2036DG)",
+    "href": "https://www.amazon.com/dp/B07YBS1GJ9?tag=ghostshipfile-20",
+    "img": "img/sketch-toolbox.jpg",
+    "alt": "Original ink sketch of a mechanic’s toolbox, used as an illustrative stand-in. Not a photo of this creeper.",
+    "note": "A back-saver that folds from a flat creeper into a seat. Another Amazon snippet also showed $47.90, so recheck the live price. No suitable free-license creeper photo was available, so the card uses an original shop-gear sketch.",
+    "band": "$25–$50",
+    "max": 45.51,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "CRAFTSMAN 256-piece set with 2-drawer toolbox (CMMT45256)",
+    "href": "https://www.amazon.com/dp/B0D5TTKNZD?tag=ghostshipfile-20",
+    "img": "img/sketch-toolbox.jpg",
+    "alt": "Original ink sketch of an open mechanic’s toolbox, not a photo of the exact CRAFTSMAN set listed.",
+    "note": "Tool storage plus a full set. Honest note: fewer reviews than the DEWALT 192-piece kit.",
+    "band": "$50–$100",
+    "max": 99.0,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "DEWALT 192-piece mechanics set with hard-shell case (DWMT75049)",
+    "href": "https://www.amazon.com/dp/B01BHJE0J4?tag=ghostshipfile-20",
+    "img": "img/sketch-toolbox.jpg",
+    "alt": "Original ink sketch of an open mechanic’s toolbox, not a photo of the exact DEWALT 192-piece set listed.",
+    "note": "The stronger-reviewed “set and a box” option if the gift is a full kit.",
+    "band": "$100 and up",
+    "max": 159.98,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Mitutoyo 293-340-32 Coolant-Proof Digimatic micrometer, 0–1\"",
+    "href": "https://www.amazon.com/dp/B0GJ7LHMGH?tag=ghostshipfile-20",
+    "img": "img/outside-micrometer.jpg",
+    "alt": "Illustrative photo of an analog 0–25 mm outside micrometer on a workbench, not the exact Mitutoyo digital 293-340-32 listed.",
+    "note": "A coolant-proof Mitutoyo Digimatic 0–1\" outside micrometer. The listing gives an accuracy of ±0.00005\" — that is ten-thousandths, the kind of reading you want on a close-tolerance job. This is the current 293-340-32 revision; Amazon showed only a handful of reviews on this exact page when I checked. I am not saying I used this exact model.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "iGaging digital micrometer, 0–1\", 0.00005\" resolution",
+    "href": "https://www.amazon.com/dp/B0782Q14XW?tag=ghostshipfile-20",
+    "img": "img/outside-micrometer.jpg",
+    "alt": "Illustrative photo of an analog 0–25 mm outside micrometer on a workbench, not the exact iGaging digital micrometer listed.",
+    "note": "If you want a 0.00005\" digital micrometer without Mitutoyo money, this 0–1\" iGaging reads at that resolution, with a listed accuracy of 0.00015\". Fewer reviews than the shop-standard names, so weigh that against the price. I am not saying I used this exact model.",
+    "band": "$25–$50",
+    "max": 49.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Mitutoyo 500-196-32 ABSOLUTE Digimatic caliper, 6\"",
+    "href": "https://www.amazon.com/dp/B0GJ7BXS4W?tag=ghostshipfile-20",
+    "img": "img/digital-caliper.jpg",
+    "alt": "Illustrative photo of a generic digital caliper, not the exact Mitutoyo 500-196-32 listed.",
+    "note": "The current 500-196-32 Absolute Digimatic 6\" caliper, a shop-standard name for outside, inside, depth, and step. Listed accuracy is ±0.001\". This exact revision had a modest review count when I checked. I am not saying I used this exact model.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "iGaging IP54 digital caliper, 0–6\", 0.0005\" resolution",
+    "href": "https://www.amazon.com/dp/B001AQEZ2W?tag=ghostshipfile-20",
+    "img": "img/digital-caliper.jpg",
+    "alt": "Illustrative photo of a generic digital caliper, not the exact iGaging 0–6 inch caliper listed.",
+    "note": "A well-reviewed 6\" digital caliper that shows inches, metric, and fractions, with 0.0005\" resolution and 0.001\" accuracy on the listing. This is the one I would point a younger mechanic to first if the gift has to stay under $40. I am not saying I used this exact model.",
+    "band": "$25–$50",
+    "max": 37.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Neoteck 0.0005\" dial test indicator with magnetic base",
+    "href": "https://www.amazon.com/dp/B0F2HLHZMV?tag=ghostshipfile-20",
+    "img": "img/dial-test-indicator.jpg",
+    "alt": "Illustrative photo of a dial test indicator checking runout on a lathe, not the exact Neoteck set listed.",
+    "note": "A 0–0.03\" dial test indicator graduated to 0.0005\", sold with a 132 lb magnetic base — the usual setup for checking runout or tram. I am not saying I used this exact set.",
+    "band": "$25–$50",
+    "max": 45.99,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Bosch GLM100-23 BLAZE laser distance measure, 100 ft",
+    "href": "https://www.amazon.com/dp/B0C76CPGC7?tag=ghostshipfile-20",
+    "img": "img/laser-distance-measure.jpg",
+    "alt": "Illustrative photo of a Bosch PLR 15 handheld laser distance measure, not the exact GLM100-23 listed.",
+    "note": "A 100-foot Bosch BLAZE laser distance measure. The listing says it measures to within 1/16 inch — useful for spaces, shaft alleys, and layout, not for thousandths. I included it because a laser in a toolbox is still a good tool, as long as you know what it can and cannot do.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "NEIKO 20713A digital laser tachometer",
+    "href": "https://www.amazon.com/dp/B000I5LDVC?tag=ghostshipfile-20",
+    "img": "img/photo-tachometer.jpg",
+    "alt": "Illustrative photo of an older analog photo tachometer, not the exact NEIKO 20713A digital laser tachometer listed.",
+    "note": "A non-contact laser tachometer for reading RPM from a short distance, 2.5 to 99,999 RPM, with a listed accuracy of ±0.05%. Well reviewed for the money. It will not measure a bore; it will tell you how fast something is spinning.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Mitutoyo 368-866 Holtest Type II, 0.8–1\" three-point bore micrometer",
+    "href": "https://www.amazon.com/dp/B003UATIL4?tag=ghostshipfile-20",
+    "img": "img/sketch-three-point-micrometer.jpg",
+    "alt": "Original ink sketch of a generic three-point inside micrometer, not a photo of the exact Mitutoyo Holtest 368-866 listed. AI-made illustration.",
+    "note": "This is a Mitutoyo Holtest three-point inside micrometer — the Intrimik-style bore tool that self-centers in a hole. I carried one through my whole Navy career and only got to put it to real use at the very end, on one very special job. The listing is the 0.8–1\" Type II, with 0.001 mm resolution (finer than 0.00005\") and listed accuracy of ±0.00015\". I am not saying this exact Amazon listing is the tool I carried. Specialty instruments like this can be scarce, so check today’s price and stock.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Mitutoyo 368-267 Holtest, 1–1.2\" three-point bore micrometer",
+    "href": "https://www.amazon.com/dp/B003UATIB4?tag=ghostshipfile-20",
+    "img": "img/sketch-three-point-micrometer.jpg",
+    "alt": "Original ink sketch of a generic three-point inside micrometer, not a photo of the exact Mitutoyo Holtest 368-267 listed. AI-made illustration.",
+    "note": "The next size up in the same Holtest three-point family: 1–1.2\" range, 0.0002\" resolution, and listed accuracy of ±0.00015\". A practical shop range if the hole is just over an inch. Amazon showed only a couple of reviews on this exact listing when I checked.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone",
+      "mechanic"
+    ]
+  },
+  {
+    "title": "Energizer AA batteries, 32-count",
+    "href": "https://www.amazon.com/dp/B09RTVD1GF?tag=ghostshipfile-20",
+    "img": "img/batteries-aa.jpg",
+    "alt": "Illustrative photo of AA alkaline batteries, not the exact Energizer pack listed.",
+    "note": "The name-brand pack sitting next to the Basics option.",
+    "band": "Under $25",
+    "max": 14.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Bounty Quick-Size paper towels, 8 family triple rolls",
+    "href": "https://www.amazon.com/dp/B0DQYP1L95?tag=ghostshipfile-20",
+    "img": "img/paper-towels.jpg",
+    "alt": "Illustrative photo of a paper-towel roll, not the exact Bounty pack listed.",
+    "note": "A practical host-or-dad gift that was high on Household Best Sellers.",
+    "band": "Under $25",
+    "max": 24.98,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Hanes Ecosmart fleece full-zip hoodie, Black, Large",
+    "href": "https://www.amazon.com/dp/B00JUM4CT4?tag=ghostshipfile-20",
+    "img": "img/sketch-gift-rope.jpg",
+    "alt": "Original ink sketch of a gift box tied with rope, used because no suitable generic hoodie photo was available. Not a photo of this hoodie.",
+    "note": "A simple, well-reviewed layer. This link is Black, Large. Pick your size and color on Amazon.",
+    "band": "Under $25",
+    "max": 10.96,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Roku Streaming Stick HD",
+    "href": "https://www.amazon.com/dp/B0DXXYS4BJ?tag=ghostshipfile-20",
+    "img": "img/streaming-stick.jpg",
+    "alt": "Illustrative photo of an HDMI streaming dongle, not the exact Roku Streaming Stick listed.",
+    "note": "A low-cost way to add streaming to a TV.",
+    "band": "Under $25",
+    "max": 19.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple EarPods with USB-C plug",
+    "href": "https://www.amazon.com/dp/B0DCH8VDXF?tag=ghostshipfile-20",
+    "img": "img/wireless-earbuds.jpg",
+    "alt": "Illustrative photo of earbuds, not the exact wired Apple EarPods listed.",
+    "note": "Wired earbuds for USB-C phones.",
+    "band": "Under $25",
+    "max": 19.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Amazon Smart Plug, 2-pack",
+    "href": "https://www.amazon.com/dp/B0D9C2V83V?tag=ghostshipfile-20",
+    "img": "img/smart-plug.jpg",
+    "alt": "Illustrative photo of a plug-in smart outlet, not the exact Amazon Smart Plug pack listed.",
+    "note": "A frequently bought tech add-on.",
+    "band": "Under $25",
+    "max": 23.88,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "soundcore by Anker Q20i headphones, Black",
+    "href": "https://www.amazon.com/dp/B0C3HCD34R?tag=ghostshipfile-20",
+    "img": "img/headphones.jpg",
+    "alt": "Illustrative photo of on-ear headphones, not the exact soundcore Q20i listed.",
+    "note": "Also mentioned in a New York Post Amazon Cyber Monday roundup.",
+    "band": "$25–$50",
+    "max": 37.97,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Amazon Echo Spot, Black",
+    "href": "https://www.amazon.com/dp/B0BFC7WQ6R?tag=ghostshipfile-20",
+    "img": "img/sketch-gift-rope.jpg",
+    "alt": "Original ink sketch of a gift box, used because no suitable free-license smart-display photo was available. Not a photo of an Echo Spot.",
+    "note": "A compact Echo with a screen (2024 release).",
+    "band": "$25–$50",
+    "max": 44.99,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "PlayStation DualSense controller, Midnight Black",
+    "href": "https://www.amazon.com/dp/B0CQKKHT5J?tag=ghostshipfile-20",
+    "img": "img/game-controller.jpg",
+    "alt": "Illustrative photo of hands holding a game controller, not the exact DualSense listed.",
+    "note": "The standard PS5 controller, high in its category. Amazon did not show a stable featured price when last checked. Check today’s price on the product page before you buy.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Beats Studio Pro over-ear headphones, Black",
+    "href": "https://www.amazon.com/dp/B0C8PR4W22?tag=ghostshipfile-20",
+    "img": "img/headphones.jpg",
+    "alt": "Illustrative photo of headphones, not the exact Beats Studio Pro listed.",
+    "note": "A bigger headphone gift in the same price neighborhood.",
+    "band": "$100 and up",
+    "max": 149.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Bose QuietComfort headphones, Twilight Blue",
+    "href": "https://www.amazon.com/dp/B0DZHR44J9?tag=ghostshipfile-20",
+    "img": "img/headphones.jpg",
+    "alt": "Illustrative photo of headphones, not the exact Bose QuietComfort Twilight Blue listed.",
+    "note": "Tom’s Guide and Popular Science also highlighted about $167, more than 50% off.",
+    "band": "$100 and up",
+    "max": 167.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple Watch SE 3 GPS, 40 mm, Starlight, Sport Band S/M",
+    "href": "https://www.amazon.com/dp/B0FQFNRH72?tag=ghostshipfile-20",
+    "img": "img/smartwatch.jpg",
+    "alt": "Illustrative photo of a sports smartwatch, not the exact Apple Watch SE 3 listed.",
+    "note": "This link is the 40 mm Starlight case with the Starlight Sport Band, S/M. Amazon did not show a stable featured offer when last checked. Check today’s price and stock on the product page before you buy.",
+    "band": "see price",
+    "max": null,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple Watch Series 12 GPS, 42 mm, Light Gold, Sand Sport Band S/M",
+    "href": "https://www.amazon.com/dp/B0HJ9ZXCSD?tag=ghostshipfile-20",
+    "img": "img/smartwatch.jpg",
+    "alt": "Illustrative photo of a sports smartwatch, not the exact Apple Watch Series 12 listed.",
+    "note": "Good Housekeeping and Slickdeals also listed Series 12 deals. Review count is still small because it is new. This link is the 42 mm Light Gold case with the Sand Sport Band, S/M.",
+    "band": "$100 and up",
+    "max": 299.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple iPad 11-inch, A16, 128 GB, Silver",
+    "href": "https://www.amazon.com/dp/B0DZ77D5HL?tag=ghostshipfile-20",
+    "img": "img/tablet.jpg",
+    "alt": "Illustrative photo of a tablet computer, not the exact iPad listed.",
+    "note": "A frequently bought tablet on the Electronics Best Sellers list.",
+    "band": "$100 and up",
+    "max": 379.0,
+    "who": [
+      "anyone"
+    ]
+  },
+  {
+    "title": "Apple MacBook Neo 13-inch, 8 GB, 256 GB, Indigo",
+    "href": "https://www.amazon.com/dp/B0GR6FHGXX?tag=ghostshipfile-20",
+    "img": "img/laptop.jpg",
+    "alt": "Illustrative photo of an open laptop, not the exact MacBook Neo listed.",
+    "note": "Tom’s Guide, Wirecutter’s daily deals page, and Slickdeals all had it near $599.",
+    "band": "$100 and up",
+    "max": 599.0,
+    "who": [
+      "anyone"
+    ]
+  }
+]
+</script>
+<script>
+(function () {
+  var catalogEl = document.getElementById("gift-catalog");
+  var items = [];
+  try { items = JSON.parse(catalogEl.textContent); } catch (e) { items = []; }
+  var form = document.getElementById("gift-form");
+  var results = document.getElementById("gift-results");
+  var status = document.getElementById("gift-status");
+  var shareBtn = document.getElementById("share-btn");
+  var whoLabels = {
+    mechanic: "a mechanic or tool lover",
+    navy: "a Navy Veteran or sailor",
+    history: "a history or shipwreck buff",
+    coffee: "a coffee or mug person",
+    anyone: "anyone"
+  };
+  var budgetLabels = {
+    "25": "under $25",
+    "50": "under $50",
+    "100": "under $100",
+    any: "any budget"
+  };
+
+  function selected(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function setFromQuery() {
+    var q = new URLSearchParams(location.search);
+    var who = q.get("who") || "";
+    var budget = q.get("budget") || "";
+    if (who && form.querySelector('input[name="who"][value="' + who + '"]')) {
+      form.querySelector('input[name="who"][value="' + who + '"]').checked = true;
+    }
+    if (budget && form.querySelector('input[name="budget"][value="' + budget + '"]')) {
+      form.querySelector('input[name="budget"][value="' + budget + '"]').checked = true;
+    }
+  }
+
+  function currentUrl() {
+    var url = new URL(location.href);
+    var who = selected("who");
+    var budget = selected("budget");
+    if (who) url.searchParams.set("who", who); else url.searchParams.delete("who");
+    if (budget) url.searchParams.set("budget", budget); else url.searchParams.delete("budget");
+    url.hash = "";
+    return url.toString();
+  }
+
+  function render() {
+    var who = selected("who");
+    var budget = selected("budget");
+    results.replaceChildren();
+    if (!who || !budget) {
+      status.textContent = "Pick who you’re shopping for and a budget, and Captain Eight will show the matches.";
+      return;
+    }
+    var cap = budget === "any" ? null : Number(budget);
+    var matches = items.filter(function (item) {
+      if (who !== "anyone" && item.who.indexOf(who) === -1) return false;
+      if (cap !== null) {
+        if (item.max === null || item.max === undefined) return false;
+        if (!(item.max < cap)) return false;
+      }
+      return true;
+    });
+    var count = matches.length;
+    var noun = count === 1 ? "gift" : "gifts";
+    if (count === 0) {
+      status.textContent = "Captain Eight didn’t find a match in Jeremy’s Picks for " + whoLabels[who] + ", " + budgetLabels[budget] + ". Try a higher budget, or browse the full list.";
+      var empty = document.createElement("p");
+      empty.className = "gf-empty";
+      empty.textContent = "No matching items on this pass. The full list is still on Jeremy’s Picks.";
+      results.appendChild(empty);
+    } else {
+      var strong = document.createElement("strong");
+      strong.textContent = count + " " + noun;
+      status.replaceChildren(
+        document.createTextNode("Captain Eight found "),
+        strong,
+        document.createTextNode(" for " + whoLabels[who] + ", " + budgetLabels[budget] + ".")
+      );
+    }
+    matches.forEach(function (item, i) {
+      var card = document.createElement("article");
+      card.className = "gf-card";
+      var thumb = document.createElement("div");
+      thumb.className = "gf-thumb";
+      var img = document.createElement("img");
+      img.src = item.img;
+      img.alt = item.alt;
+      img.width = 640;
+      img.height = 480;
+      img.loading = "eager";
+      img.decoding = "async";
+      thumb.appendChild(img);
+      var body = document.createElement("div");
+      body.className = "gf-body";
+      var h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      var band = document.createElement("p");
+      band.className = "gf-band";
+      band.textContent = item.band;
+      var note = document.createElement("p");
+      note.className = "gf-note";
+      note.textContent = item.note;
+      var a = document.createElement("a");
+      a.className = "btn btn-y";
+      a.href = item.href;
+      a.rel = "nofollow sponsored noopener";
+      a.target = "_blank";
+      a.appendChild(document.createTextNode("Shop on Amazon "));
+      var paid = document.createElement("span");
+      paid.className = "paid";
+      paid.textContent = "(paid link)";
+      a.appendChild(paid);
+      body.appendChild(h3);
+      body.appendChild(band);
+      body.appendChild(note);
+      body.appendChild(a);
+      card.appendChild(thumb);
+      card.appendChild(body);
+      results.appendChild(card);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, "", currentUrl());
+    }
+  }
+
+  form.addEventListener("change", render);
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  shareBtn.addEventListener("click", function () {
+    var url = currentUrl();
+    function done(ok) {
+      shareBtn.textContent = ok ? "Link copied" : "Copy this link";
+      if (!ok) {
+        window.prompt("Copy this page link:", url);
+      }
+      setTimeout(function () { shareBtn.textContent = "Copy page link"; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }).catch(function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+  setFromQuery();
+  render();
+})();
+</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
