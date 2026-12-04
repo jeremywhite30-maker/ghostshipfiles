@@ -4,7 +4,7 @@ All product-card photographs are **illustrative of the product type**, not photo
 
 Licenses below allow commercial use with the credit given (Public Domain / CC0, CC BY, or CC BY-SA). CC BY-NC images were not used.
 
-Updated: Monday, November 30, 2026, Pacific Time. New Christmas illustrations are AI-made and are marked as such in the table below.
+Updated: Thursday, December 3, 2026, Pacific Time. New Christmas illustrations and the three-point bore micrometer sketch are AI-made and are marked as such in the table below.
 
 ## Original illustrations (Jeremy’s Picks)
 
@@ -23,6 +23,7 @@ Updated: Monday, November 30, 2026, Pacific Time. New Christmas illustrations ar
 | `sketch-ball-cap.jpg` | USS Momsen baseball-cap card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A plain unbranded cap, not a photo of the listed hat. |
 | `sketch-embroidered-patch.jpg` | USS Momsen patch card | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A generic oval patch with a simple anchor, not a photo of the listed patch, and with no official crest, motto, or ship name. |
 | `sketch-destroyer.jpg` | USS Momsen model-kit cards | AI-made black-and-white ink-style illustration created for this draft, Monday, November 30, 2026, Pacific Time. A generic modern destroyer on a model stand, not a photo of the listed kits, and with no hull number or ship name. |
+| `sketch-three-point-micrometer.jpg` | Precision measuring Holtest / Intrimik (three-point bore micrometer) cards | AI-made black-and-white ink-style illustration created for this draft, Thursday, December 3, 2026, Pacific Time. A generic three-point inside micrometer on a workbench, not a photo of the listed Holtest models, and with no brand logos. |
 
 
 
@@ -56,6 +57,11 @@ Updated: Monday, November 30, 2026, Pacific Time. New Christmas illustrations ar
 | `dish-soap.jpg` | A dish-soap bottle (Joy, not Dawn) | NeoBatfreak | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Joy_pot_and_pan_detergent.jpg |
 | `books-stack.jpg` | A stack of hardcover books | Horia Varlan | CC BY 2.0 | https://www.flickr.com/photos/10361931@N06/4268896936 |
 | `smartwatch.jpg` | A sports smartwatch (Garmin VivoActive, not an Apple Watch) | Glory Cycles | CC BY 2.0 | https://www.flickr.com/photos/29558127@N06/16478222674 |
+| `digital-caliper.jpg` | A generic digital caliper (not the listed Mitutoyo or iGaging models) | Strahlehans | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Messschieber_digital.jpg |
+| `outside-micrometer.jpg` | An analog 0–25 mm outside micrometer on a workbench (not the listed digital models) | Nicolas Buffler | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Outside_micrometer_(22112611469).jpg |
+| `dial-test-indicator.jpg` | A dial test indicator checking runout on a lathe (not the exact Neoteck set) | David English | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dial_Test_Indicator_in_Use.jpg |
+| `laser-distance-measure.jpg` | A Bosch PLR 15 handheld laser distance measure (not the listed GLM100-23) | Hedwig Storch | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1024_Laser-Entfernungsmesser_Bosch_PLR15-0218.jpg |
+| `photo-tachometer.jpg` | An older analog photo tachometer (YEW Type 2607, not the listed NEIKO digital laser model) | Berlin.karajan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Photo_Tachometer.JPG |
 
 License texts:
 
