@@ -456,3 +456,21 @@ body.lightbox-open{overflow:hidden}
   .gs-item{padding:1rem .9rem .9rem 3.6rem}
   .gs-item::before{left:.6rem;width:2.2rem;height:2.2rem;font-size:1.3rem}
 }
+
+/* Homepage Walmart Holiday Picks strip */
+.walmart-callout{
+  border-top:1px solid rgba(255,212,0,.3);
+  border-bottom:1px solid rgba(255,212,0,.3);
+  background:#0b1c31;
+}
+.walmart-callout .wrap{padding:.9rem 0;text-align:center}
+.walmart-callout p{margin:0 0 .55rem}
+.walmart-callout .fine{margin:.55rem auto 0;max-width:62ch;font-size:.8rem;opacity:.85}
+@media(max-width:560px){
+  .walmart-callout .wrap{padding:.85rem 0}
+  .walmart-callout p{font-size:.95rem}
+  .walmart-callout .btn{width:100%;font-size:1.15rem;letter-spacing:.04em}
+}
+@media(max-width:360px){
+  .walmart-callout .btn{font-size:1rem;letter-spacing:.02em;padding:.6rem .55rem}
+}
